@@ -6,9 +6,10 @@
 
 - Sign up, log in and log out with email and password
 - Continue with Google
-- A dashboard that reads from PostgreSQL and updates live through Socket.IO
+- A home page with setup steps. Sections that aren't built yet open a Coming soon page
+- An analytics page that reads from PostgreSQL and updates live through Socket.IO
 
-Still to come: connecting the Meta channels, the inbox, contacts, tickets and analytics pages, password reset, and the AI service (Python and scikit-learn).
+Still to come: connecting the Meta channels, the inbox, contacts and tickets pages, password reset, and the AI service (Python and scikit-learn).
 
 | Layer | Technology |
 |---|---|
@@ -40,13 +41,15 @@ You need Node.js 22.12 or newer and PostgreSQL 13 or newer.
    npm run db:setup
    ```
 
+   If you already have a database called `optimus` from another project, change the name at the end of `DATABASE_URL` first, for example to `optimus_inbox`.
+
 4. Start the app, then open http://localhost:5173:
 
    ```sh
    npm run dev
    ```
 
-The tables are created on the first start. A new account has no conversations, so use **Add sample data** to see the dashboard filled in.
+The tables are created on the first start. A new account has no conversations, so open **Analytics** and use **Add sample data** to see it filled in.
 
 ## Set up Continue with Google
 
@@ -85,7 +88,7 @@ Set `APP_URL` in `server/.env` to your public HTTPS address, and add `<APP_URL>/
 ## Folders
 
 ```
-client/src/pages        Login, sign-up and dashboard screens
+client/src/pages        Login, sign-up, home, analytics and coming soon screens
 client/src/components   Shared interface pieces
 server/src/routes       API for accounts and the dashboard
 server/src/google.js    Google sign-in

@@ -1,14 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
 import { io } from 'socket.io-client';
 import MessagesChart from '../components/MessagesChart.jsx';
-import Shell, { Avatar } from '../components/Shell.jsx';
+import { Avatar } from '../components/Shell.jsx';
 import { api } from '../lib/api.js';
 import { useAuth } from '../lib/auth.jsx';
 
 const CHANNEL_NAMES = { whatsapp: 'WhatsApp', instagram: 'Instagram', messenger: 'Messenger' };
 const PRIORITY = {
-  high: ['High', 'bg-[#fdecea] text-danger'],
-  normal: ['Normal', 'bg-violet-soft text-violet-deep'],
+  high: ['High', 'bg-danger-soft text-danger'],
+  normal: ['Normal', 'bg-brand-soft text-brand-deep'],
   low: ['Low', 'bg-mist text-muted'],
 };
 
@@ -49,7 +49,7 @@ function OpenByChannel({ channels }) {
           <li key={c.channel}>
             <div className="flex justify-between"><span>{CHANNEL_NAMES[c.channel]}</span><span className="font-semibold">{c.count}</span></div>
             <div className="mt-1 h-2.5 rounded-r bg-mist" aria-hidden="true">
-              <div className="h-full rounded-r bg-violet" style={{ width: `${(c.count / max) * 100}%` }} />
+              <div className="h-full rounded-r bg-brand" style={{ width: `${(c.count / max) * 100}%` }} />
             </div>
           </li>
         ))}
@@ -107,8 +107,8 @@ function Tickets({ tickets }) {
   );
 }
 
-export default function Dashboard() {
-  const { user, workspace, refresh } = useAuth();
+export default function Analytics() {
+  const { workspace, refresh } = useAuth();
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -147,23 +147,23 @@ export default function Dashboard() {
   const stats = data?.stats;
 
   return (
-    <Shell>
-      <h1 className="text-3xl font-bold tracking-tight">Namaste, {user.name.split(' ')[0]}</h1>
+    <div className="w-full max-w-6xl">
+      <h1 className="text-3xl font-bold tracking-tight">Analytics</h1>
       {error && (
-        <p role="alert" className="mt-4 rounded-lg bg-[#fdecea] px-4 py-3 text-danger">
+        <p role="alert" className="mt-4 rounded-lg bg-danger-soft px-4 py-3 text-danger">
           {error} <button onClick={load} className="font-semibold underline">Try again</button>
         </p>
       )}
-      {!data && !error && <p role="status" className="mt-8 text-muted">Loading your dashboard…</p>}
+      {!data && !error && <p role="status" className="mt-8 text-muted">Loading your numbers…</p>}
 
       {data?.isEmpty && (
-        <section className="mt-8 max-w-xl rounded-2xl rounded-bl-sm bg-mist px-7 py-7">
+        <section className="mt-8 max-w-xl rounded-2xl bg-mist px-7 py-7">
           <h2 className="text-xl font-semibold">No conversations yet</h2>
           <p className="mt-1 text-muted">
             Messages will show up here once a WhatsApp, Instagram or Messenger account is connected. That part is still being built.
           </p>
           {isOwner && (
-            <button onClick={() => changeSample('POST')} disabled={busy} className="mt-5 h-11 rounded-lg bg-violet px-5 font-semibold text-white hover:bg-violet-deep disabled:opacity-60">
+            <button onClick={() => changeSample('POST')} disabled={busy} className="mt-5 h-11 rounded-lg bg-brand px-5 font-semibold text-white hover:bg-brand-deep disabled:opacity-60">
               {busy ? 'Adding sample data…' : 'Add sample data'}
             </button>
           )}
@@ -173,8 +173,8 @@ export default function Dashboard() {
       {data && !data.isEmpty && (
         <>
           {data.hasSample && (
-            <p className="mt-4 rounded-lg bg-[#fdf1dc] px-4 py-2.5">
-              This dashboard includes sample data, not real customers.{' '}
+            <p className="mt-4 rounded-lg bg-peach-soft px-4 py-2.5">
+              This page includes sample data, not real customers.{' '}
               {isOwner && <button onClick={() => changeSample('DELETE')} disabled={busy} className="font-semibold underline underline-offset-4">Remove sample data</button>}
             </p>
           )}
@@ -192,6 +192,6 @@ export default function Dashboard() {
           </div>
         </>
       )}
-    </Shell>
+    </div>
   );
 }

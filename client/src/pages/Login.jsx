@@ -20,7 +20,7 @@ export default function Login() {
   const googleError = GOOGLE_ERRORS[params.get('error')];
 
   return (
-    <AuthLayout title="Welcome back" subtitle="Log in to see what your customers are asking.">
+    <AuthLayout title="Welcome back" subtitle="Log in to your Optimus account.">
       {error ? <Notice>{error}</Notice>
         : googleError ? <Notice>{googleError}</Notice>
         : connecting && (
@@ -35,7 +35,7 @@ export default function Login() {
         <SubmitButton busy={busy} busyLabel="Logging in…">{connecting ? 'Log in and connect Google' : 'Log in'}</SubmitButton>
       </form>
       <p className="mt-6 text-muted">
-        New here? <Link to="/signup" className="font-semibold text-violet-deep underline-offset-4 hover:underline">Create an account</Link>
+        New here? <Link to="/signup" className="font-semibold text-brand-deep underline-offset-4 hover:underline">Create an account</Link>
       </p>
     </AuthLayout>
   );

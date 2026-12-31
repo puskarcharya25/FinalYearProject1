@@ -7,7 +7,7 @@ export default function Signup() {
   const { signup } = useAuth();
   const { busy, error, fields, onSubmit } = useSubmit(signup);
   return (
-    <AuthLayout title="Create your account" subtitle="Set up an inbox your whole team can share.">
+    <AuthLayout title="Create your account" subtitle="It takes less than a minute.">
       {error && <Notice>{error}</Notice>}
       <GoogleButton />
       <form onSubmit={onSubmit} className="space-y-4" noValidate>
@@ -18,7 +18,7 @@ export default function Signup() {
         <SubmitButton busy={busy} busyLabel="Creating account…">Create account</SubmitButton>
       </form>
       <p className="mt-6 text-muted">
-        Already have an account? <Link to="/login" className="font-semibold text-violet-deep underline-offset-4 hover:underline">Log in</Link>
+        Already have an account? <Link to="/login" className="font-semibold text-brand-deep underline-offset-4 hover:underline">Log in</Link>
       </p>
     </AuthLayout>
   );

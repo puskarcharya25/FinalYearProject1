@@ -15,12 +15,12 @@ export function Field({ label, error, hint, type = 'text', ...input }) {
           type={isPassword && shown ? 'text' : type}
           aria-invalid={error ? true : undefined}
           aria-describedby={note ? `${id}-note` : undefined}
-          className={`h-11 w-full rounded-lg border bg-white px-3 placeholder:text-muted/70 ${isPassword ? 'pr-11' : ''} ${error ? 'border-danger' : 'border-[#8f88a5]'}`}
+          className={`h-11 w-full rounded-xl border bg-white px-3 placeholder:text-muted/70 ${isPassword ? 'pr-11' : ''} ${error ? 'border-danger' : 'border-field'}`}
           {...input}
         />
         {isPassword && (
           <button type="button" onClick={() => setShown(!shown)} aria-label={shown ? 'Hide password' : 'Show password'}
-            className="absolute inset-y-0 right-0 grid w-11 place-items-center rounded-lg text-muted hover:text-ink">
+            className="absolute inset-y-0 right-0 grid w-11 place-items-center rounded-xl text-muted hover:text-ink">
             {shown ? <EyeOff size={18} /> : <Eye size={18} />}
           </button>
         )}
@@ -32,22 +32,22 @@ export function Field({ label, error, hint, type = 'text', ...input }) {
 
 export function SubmitButton({ busy, busyLabel, children }) {
   return (
-    <button disabled={busy} className="h-11 w-full rounded-lg bg-violet font-semibold text-white hover:bg-violet-deep disabled:opacity-60">
+    <button disabled={busy} className="h-11 w-full rounded-xl bg-brand font-semibold text-white hover:bg-brand-deep disabled:opacity-60">
       {busy ? busyLabel : children}
     </button>
   );
 }
 
 export function Notice({ tone = 'error', children }) {
-  const look = tone === 'error' ? 'bg-[#fdecea] text-danger' : 'bg-violet-soft text-ink';
-  return <p role={tone === 'error' ? 'alert' : 'status'} className={`mb-5 rounded-lg px-4 py-3 ${look}`}>{children}</p>;
+  const look = tone === 'error' ? 'bg-danger-soft text-danger' : 'bg-brand-soft text-ink';
+  return <p role={tone === 'error' ? 'alert' : 'status'} className={`mb-5 rounded-xl px-4 py-3 ${look}`}>{children}</p>;
 }
 
 // A plain link: the whole page has to leave for Google and come back.
 export function GoogleButton() {
   return (
     <>
-      <a href="/api/auth/google" className="flex h-11 items-center justify-center gap-3 rounded-lg border border-[#8f88a5] bg-white font-medium hover:bg-mist">
+      <a href="/api/auth/google" className="flex h-11 items-center justify-center gap-3 rounded-xl border border-field bg-white font-medium hover:bg-mist">
         <svg viewBox="0 0 48 48" className="size-5" aria-hidden="true">
           <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
           <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
