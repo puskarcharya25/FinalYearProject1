@@ -3,6 +3,7 @@
 import { userInfo } from 'node:os';
 import pg from 'pg';
 import { config } from '../src/config.js';
+import { migrate } from '../src/db.js';
 
 const fail = (message) => { console.error(`\nNOT READY: ${message}`); process.exit(1); };
 const reason = (err) => err.message || err.code;
@@ -21,7 +22,11 @@ async function connect(options) {
   await client.connect();
   return client;
 }
-const works = async () => (await connect(target)).end();
+// Logging in is not enough: the app must also be able to create its tables.
+async function works() {
+  const client = await connect(target);
+  try { await migrate(client); } finally { await client.end(); }
+}
 
 try {
   await works();
@@ -70,6 +75,13 @@ try {
     console.log(`Created database "${target.database}"`);
   }
   await admin.end();
+
+  // Since PostgreSQL 15, only a database's owner may create tables in it by default.
+  const inside = await connect({
+    user: admin.user, password: process.env.PGPASSWORD || '', database: target.database,
+  });
+  await inside.query(`GRANT USAGE, CREATE ON SCHEMA public TO ${role}`);
+  await inside.end();
   await works();
 } catch (err) {
   fail(reason(err));
