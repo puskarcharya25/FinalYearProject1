@@ -11,47 +11,43 @@ const STEPS = [
 ];
 
 export default function Home() {
-  const { user } = useAuth();
+  const { user, workspace } = useAuth();
   const required = STEPS.filter((s) => !s.optional);
   const done = required.filter((s) => s.done).length;
 
   return (
     <div className="mx-auto max-w-3xl">
-      <div className="pt-4 pb-8 text-center sm:pt-8">
-        <img src="/favicon.svg" alt="" className="mx-auto size-20" />
-        <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">
-          Namaste {user.name.split(' ')[0]}, let’s get you set up
-        </h1>
-        <p className="mt-2 text-lg text-muted">Three small steps, then your customers are all in one place.</p>
-      </div>
+      <p className="text-sm font-semibold text-muted">{workspace.name}</p>
+      <h1 className="text-2xl font-extrabold tracking-tight">Namaste {user.name.split(' ')[0]}, let’s get you set up</h1>
+      <p className="mt-0.5 mb-6 text-muted">Three small steps, then your customers are all in one place.</p>
 
-      <section aria-labelledby="setup-title" className="overflow-hidden rounded-3xl border border-line bg-white">
-        <div className="px-5 pt-6 pb-5 sm:px-7">
+      <section aria-labelledby="setup-title" className="overflow-hidden rounded-2xl border border-line bg-white">
+        <div className="px-5 pt-5 pb-4 sm:px-6">
           <div className="flex items-baseline justify-between">
-            <h2 id="setup-title" className="text-lg font-bold">Getting started</h2>
+            <h2 id="setup-title" className="font-bold">Getting started</h2>
             <p className="text-muted">{done} of {required.length} done</p>
           </div>
-          <div className="mt-3 h-2 rounded-full bg-brand-soft" aria-hidden="true">
+          <div className="mt-3 h-1.5 rounded-full bg-brand-soft" aria-hidden="true">
             <div className="h-full rounded-full bg-brand" style={{ width: `${(done / required.length) * 100}%` }} />
           </div>
         </div>
         <ul>
           {STEPS.map(({ icon: Icon, title, text, action, to, optional }) => (
-            <li key={to} className="flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-line px-5 py-5 sm:flex-nowrap sm:px-7">
-              <span className={`grid size-11 shrink-0 place-items-center rounded-full ${optional ? 'bg-peach-soft' : 'bg-brand-soft text-brand-deep'}`}>
-                <Icon size={21} aria-hidden="true" />
+            <li key={to} className="flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-line px-5 py-4 sm:flex-nowrap sm:px-6">
+              <span className={`grid size-10 shrink-0 place-items-center rounded-full ${optional ? 'bg-rose-soft' : 'bg-brand-soft text-brand-deep'}`}>
+                <Icon size={18} aria-hidden="true" />
               </span>
               <div className="min-w-0 flex-1 basis-52">
                 <h3 className="font-bold">{title}{optional && <span className="ml-2 text-sm font-normal text-muted">Optional</span>}</h3>
                 <p className="leading-snug text-muted">{text}</p>
               </div>
-              <Link to={to} className="ml-15 shrink-0 rounded-full border border-brand px-5 py-2 font-bold text-brand-deep hover:bg-brand-soft sm:ml-0">{action}</Link>
+              <Link to={to} className="ml-14 shrink-0 rounded-full border border-brand px-4 py-1.5 font-bold text-brand-deep hover:bg-brand-soft sm:ml-0">{action}</Link>
             </li>
           ))}
         </ul>
       </section>
 
-      <Link to="/inbox" className="mt-4 flex items-center gap-4 rounded-3xl bg-brand px-5 py-5 text-white hover:bg-brand-deep sm:px-7">
+      <Link to="/inbox" className="mt-4 flex items-center gap-4 rounded-2xl bg-brand px-5 py-4 text-white hover:bg-brand-deep sm:px-6">
         <MessageCircle size={24} aria-hidden="true" />
         <span className="flex-1">
           <span className="block font-bold">Go to your conversations</span>

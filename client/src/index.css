@@ -3,29 +3,31 @@
 /* Change the look of the whole app here. */
 @theme {
   --font-sans: 'Nunito', system-ui, sans-serif;
-  --color-ink: #17322d;
-  --color-muted: #566b66;
-  --color-line: #dce8e4;
-  --color-field: #82958f;
-  --color-mist: #f1f7f5;
-  --color-brand: #0b7a66;
-  --color-brand-deep: #075e4e;
-  --color-brand-soft: #dcf1eb;
-  --color-peach: #ffb38a;
-  --color-peach-soft: #fff0e6;
+  --color-ink: #2b2135;
+  --color-muted: #6a6075;
+  --color-line: #e9e1ee;
+  --color-field: #978aa3;
+  --color-mist: #f8f4fa;
+  --color-brand: #8a4baf;
+  --color-brand-deep: #6b3490;
+  --color-brand-soft: #f1e6f7;
+  --color-rose: #f29bb7;
+  --color-rose-soft: #fdeaf1;
   --color-danger: #b3261e;
   --color-danger-soft: #fdecea;
 }
 
-/* Soft washes of mint and peach behind the login and home screens. */
+/* Soft washes of purple and pink behind the login and home screens. */
 @utility bg-wash {
   background:
-    radial-gradient(42rem 32rem at 8% 0%, #d6f1e8 0%, transparent 70%),
-    radial-gradient(38rem 32rem at 100% 85%, #ffe6d7 0%, transparent 70%),
-    #fbfdfc;
+    radial-gradient(42rem 32rem at 8% 0%, #eadcf6 0%, transparent 70%),
+    radial-gradient(38rem 32rem at 100% 85%, #fbdfea 0%, transparent 70%),
+    #fdfcfe;
 }
 
 @layer base {
+  /* Standard dashboard density on computers; phones keep the larger size. */
+  @media (min-width: 64rem) { html { font-size: 87.5%; } }
   body { @apply bg-white text-ink antialiased; }
   button { cursor: pointer; }
   button:disabled { cursor: not-allowed; }

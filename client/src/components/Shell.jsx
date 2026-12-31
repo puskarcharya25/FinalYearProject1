@@ -18,14 +18,14 @@ function NavItem({ section }) {
   const { path, label, icon: Icon } = section;
   return (
     <NavLink to={path} end className={({ isActive }) =>
-      `flex flex-col items-center gap-0.5 rounded-xl px-1 py-2 text-xs font-semibold ${isActive ? 'bg-brand-soft text-brand-deep' : 'text-muted hover:bg-mist hover:text-ink'}`}>
-      <Icon size={21} strokeWidth={1.9} aria-hidden="true" />{label}
+      `flex flex-col items-center gap-0.5 rounded-xl px-1 py-2 text-[11px] font-semibold ${isActive ? 'bg-brand-soft text-brand-deep' : 'text-muted hover:bg-mist hover:text-ink'}`}>
+      <Icon size={19} strokeWidth={1.9} aria-hidden="true" />{label}
     </NavLink>
   );
 }
 
 export default function Shell() {
-  const { user, workspace, logout } = useAuth();
+  const { user, logout } = useAuth();
   const [error, setError] = useState('');
   const onLogout = () => logout().catch((err) => setError(err.message));
 
@@ -36,9 +36,9 @@ export default function Shell() {
   );
 
   return (
-    <div className="bg-wash min-h-dvh lg:pl-24">
-      <aside className="fixed inset-y-0 left-0 hidden w-24 flex-col items-center overflow-y-auto border-r border-line bg-white px-2 py-4 lg:flex">
-        <img src="/favicon.svg" alt="Optimus" className="size-11" />
+    <div className="bg-wash min-h-dvh lg:pl-20">
+      <aside className="fixed inset-y-0 left-0 hidden w-20 flex-col items-center overflow-y-auto border-r border-line bg-white px-2 py-4 lg:flex">
+        <img src="/favicon.svg" alt="Optimus" className="size-9" />
         <nav aria-label="Main" className="mt-5 w-full space-y-1">
           {SECTIONS.filter((s) => s.nav).map((s) => <NavItem key={s.path} section={s} />)}
         </nav>
@@ -54,7 +54,6 @@ export default function Shell() {
 
       <main className="px-4 pt-6 pb-28 sm:px-8 sm:pt-8 lg:pb-12">
         {error && <p role="alert" className="mb-4 text-danger">{error}</p>}
-        <p className="text-sm font-semibold text-muted">{workspace.name}</p>
         <Outlet />
       </main>
 

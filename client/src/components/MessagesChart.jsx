@@ -1,8 +1,8 @@
 import { useState } from 'react';
 
 const SERIES = [
-  { key: 'received', label: 'Received', color: '#00876c' },
-  { key: 'sent', label: 'Sent', color: '#d9703a' },
+  { key: 'received', label: 'Received', color: '#8a4baf' },
+  { key: 'sent', label: 'Sent', color: '#e0709a' },
 ];
 const W = 640, H = 230, LEFT = 30, BOTTOM = 26, TOP = 8, BAR = 18, GAP = 2;
 
@@ -33,7 +33,7 @@ export default function MessagesChart({ days }) {
   return (
     <section aria-labelledby="messages-title">
       <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-        <h2 id="messages-title" className="mr-auto text-xl font-semibold">Messages in the last 7 days</h2>
+        <h2 id="messages-title" className="mr-auto text-lg font-semibold">Messages in the last 7 days</h2>
         {!table && SERIES.map((s) => (
           <span key={s.key} className="flex items-center gap-2 text-sm">
             <span className="size-3 rounded-sm" style={{ background: s.color }} />{s.label}
@@ -63,8 +63,8 @@ export default function MessagesChart({ days }) {
           <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="group" aria-label="Messages received and sent each day">
             {[0, 1, 2, 3, 4].map((i) => (
               <g key={i}>
-                <line x1={LEFT} x2={W} y1={y((max / 4) * i)} y2={y((max / 4) * i)} stroke="#dce8e4" />
-                <text x={LEFT - 8} y={y((max / 4) * i) + 4} textAnchor="end" className="text-[12px] max-sm:text-[20px]" fill="#566b66">{(max / 4) * i}</text>
+                <line x1={LEFT} x2={W} y1={y((max / 4) * i)} y2={y((max / 4) * i)} stroke="#e9e1ee" />
+                <text x={LEFT - 8} y={y((max / 4) * i) + 4} textAnchor="end" className="text-[12px] max-sm:text-[20px]" fill="#6a6075">{(max / 4) * i}</text>
               </g>
             ))}
             {days.map((d, i) => {
@@ -74,11 +74,11 @@ export default function MessagesChart({ days }) {
                 <g key={d.date} tabIndex={0} role="img"
                   aria-label={`${format(d.date, { weekday: 'long' })}: ${d.received} received, ${d.sent} sent`}
                   onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)} onBlur={() => setActive(null)}>
-                  <rect x={x} y={0} width={slot} height={H} rx="6" fill={active === i ? '#f1f7f5' : 'transparent'} style={{ mixBlendMode: 'multiply' }} />
+                  <rect x={x} y={0} width={slot} height={H} rx="6" fill={active === i ? '#f8f4fa' : 'transparent'} style={{ mixBlendMode: 'multiply' }} />
                   {SERIES.map((s, j) => d[s.key] > 0 && (
                     <path key={s.key} d={column(start + j * (BAR + GAP), y(d[s.key]), y(0) - y(d[s.key]))} fill={s.color} />
                   ))}
-                  <text x={x + slot / 2} y={H - 8} textAnchor="middle" className="text-[13px] max-sm:text-[21px]" fill="#566b66">
+                  <text x={x + slot / 2} y={H - 8} textAnchor="middle" className="text-[13px] max-sm:text-[21px]" fill="#6a6075">
                     {i === days.length - 1 ? 'Today' : format(d.date, { weekday: 'short' })}
                   </text>
                 </g>

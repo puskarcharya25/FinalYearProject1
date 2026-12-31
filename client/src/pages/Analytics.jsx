@@ -32,7 +32,7 @@ function Stat({ label, value, note }) {
     <div className="px-5 py-4">
       <dt className="text-muted">{label}</dt>
       <dd>
-        <span className="block text-3xl leading-tight font-bold">{value}</span>
+        <span className="block text-2xl leading-tight font-bold">{value}</span>
         <span className="text-sm text-muted">{note}</span>
       </dd>
     </div>
@@ -43,7 +43,7 @@ function OpenByChannel({ channels }) {
   const max = Math.max(1, ...channels.map((c) => c.count));
   return (
     <section>
-      <h2 className="text-xl font-semibold">Open by channel</h2>
+      <h2 className="text-lg font-semibold">Open by channel</h2>
       <ul className="mt-4 space-y-4">
         {channels.map((c) => (
           <li key={c.channel}>
@@ -61,7 +61,7 @@ function OpenByChannel({ channels }) {
 function Conversations({ items }) {
   return (
     <section>
-      <h2 className="text-xl font-semibold">Recent conversations</h2>
+      <h2 className="text-lg font-semibold">Recent conversations</h2>
       <ul className="mt-2 divide-y divide-line">
         {items.map((c) => (
           <li key={c.id} className="flex items-center gap-3 py-3">
@@ -86,7 +86,7 @@ function Conversations({ items }) {
 function Tickets({ tickets }) {
   return (
     <section>
-      <h2 className="text-xl font-semibold">Open tickets{tickets.total > 0 && ` (${tickets.total})`}</h2>
+      <h2 className="text-lg font-semibold">Open tickets{tickets.total > 0 && ` (${tickets.total})`}</h2>
       {tickets.total === 0 ? <p className="mt-3 text-muted">No open tickets.</p> : (
         <ul className="mt-2 divide-y divide-line">
           {tickets.items.map((t) => {
@@ -147,8 +147,9 @@ export default function Analytics() {
   const stats = data?.stats;
 
   return (
-    <div className="w-full max-w-6xl">
-      <h1 className="text-3xl font-bold tracking-tight">Analytics</h1>
+    <div className="mx-auto w-full max-w-6xl">
+      <p className="text-sm font-semibold text-muted">{workspace.name}</p>
+      <h1 className="text-2xl font-extrabold tracking-tight">Analytics</h1>
       {error && (
         <p role="alert" className="mt-4 rounded-lg bg-danger-soft px-4 py-3 text-danger">
           {error} <button onClick={load} className="font-semibold underline">Try again</button>
@@ -158,7 +159,7 @@ export default function Analytics() {
 
       {data?.isEmpty && (
         <section className="mt-8 max-w-xl rounded-2xl bg-mist px-7 py-7">
-          <h2 className="text-xl font-semibold">No conversations yet</h2>
+          <h2 className="text-lg font-semibold">No conversations yet</h2>
           <p className="mt-1 text-muted">
             Messages will show up here once a WhatsApp, Instagram or Messenger account is connected. That part is still being built.
           </p>
@@ -173,7 +174,7 @@ export default function Analytics() {
       {data && !data.isEmpty && (
         <>
           {data.hasSample && (
-            <p className="mt-4 rounded-lg bg-peach-soft px-4 py-2.5">
+            <p className="mt-4 rounded-lg bg-rose-soft px-4 py-2.5">
               This page includes sample data, not real customers.{' '}
               {isOwner && <button onClick={() => changeSample('DELETE')} disabled={busy} className="font-semibold underline underline-offset-4">Remove sample data</button>}
             </p>
