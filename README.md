@@ -34,7 +34,11 @@ You need Node.js 22.12 or newer and PostgreSQL 13 or newer.
    docker compose up -d
    ```
 
-   Without Docker, create an empty database in your own PostgreSQL and put its address in `DATABASE_URL` in `server/.env`.
+   Without Docker, if PostgreSQL is already running on your computer:
+
+   ```sh
+   npm run db:setup
+   ```
 
 4. Start the app, then open http://localhost:5173:
 

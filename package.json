@@ -6,6 +6,7 @@
   "workspaces": ["server", "client"],
   "scripts": {
     "dev": "concurrently -n api,web -c magenta,yellow \"npm run dev -w server\" \"npm run dev -w client\"",
+    "db:setup": "npm run db:setup -w server",
     "build": "npm run build -w client",
     "start": "npm run start -w server",
     "test": "npm test -w server"
