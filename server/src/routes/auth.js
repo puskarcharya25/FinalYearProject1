@@ -9,8 +9,8 @@ import {
   SESSION_COOKIE, findSession, hashToken, newToken, requireSession, startSession,
 } from '../sessions.js';
 
-const OAUTH_COOKIE = 'kk_oauth';
-const LINK_COOKIE = 'kk_link';
+const OAUTH_COOKIE = 'op_oauth';
+const LINK_COOKIE = 'op_link';
 const TEN_MINUTES = 10 * 60 * 1000;
 const BCRYPT_ROUNDS = 12;
 // Compared against when the email is unknown, so both cases take the same time.

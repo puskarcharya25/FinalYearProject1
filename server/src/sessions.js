@@ -1,7 +1,7 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { HttpError } from './errors.js';
 
-export const SESSION_COOKIE = 'kk_session';
+export const SESSION_COOKIE = 'op_session';
 const SESSION_DAYS = 14;
 
 export const newToken = () => randomBytes(32).toString('base64url');

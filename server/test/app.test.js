@@ -9,7 +9,7 @@ import { createGoogle } from '../src/google.js';
 import { createRealtime } from '../src/realtime.js';
 
 const databaseUrl = process.env.TEST_DATABASE_URL
-  || 'postgres://kurakani:kurakani@localhost:5432/kurakani_test';
+  || 'postgres://optimus:optimus@localhost:5432/optimus_test';
 if (!new URL(databaseUrl).pathname.endsWith('_test')) {
   throw new Error('TEST_DATABASE_URL must name a database ending in _test: the tests empty it.');
 }
@@ -82,9 +82,9 @@ test('sign up, log out, log in', async () => {
   assert.equal(me.body.workspace.role, 'owner');
   assert.ok(!JSON.stringify(me.body).includes('hash'));
 
-  const oldCookie = b.jar.get('kk_session');
+  const oldCookie = b.jar.get('op_session');
   await b.post('/api/auth/logout');
-  b.jar.set('kk_session', oldCookie);
+  b.jar.set('op_session', oldCookie);
   assert.equal((await b.get('/api/auth/me')).status, 401, 'an old cookie stops working');
 
   assert.equal((await b.post('/api/auth/login', { email: ' ASHA@example.com ', password: asha.password })).status, 200);
@@ -196,7 +196,7 @@ test('live updates need a login and end at logout', async () => {
 
   const b = browser();
   await b.post('/api/auth/signup', asha);
-  const socket = open(`kk_session=${b.jar.get('kk_session')}`);
+  const socket = open(`op_session=${b.jar.get('op_session')}`);
   await once(socket, 'connect');
   const changed = once(socket, 'dashboard:changed');
   await b.post('/api/dashboard/sample');

@@ -1,6 +1,6 @@
 # FinalYearProject1
 
-**Kurakani** is a shared inbox for businesses that talk to customers on WhatsApp, Instagram and Messenger.
+**Optimus** is a shared inbox for businesses that talk to customers on WhatsApp, Instagram and Messenger.
 
 ## What works now
 
@@ -68,7 +68,7 @@ If someone signed up with a password and later uses Google with the same email, 
 The tests empty their database, so they use a separate one whose name ends in `_test`.
 
 ```sh
-docker compose exec db createdb -U kurakani kurakani_test
+docker compose exec db createdb -U optimus optimus_test
 npm test
 ```
 

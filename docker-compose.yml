@@ -3,9 +3,9 @@ services:
   db:
     image: postgres:16-alpine
     environment:
-      POSTGRES_USER: kurakani
-      POSTGRES_PASSWORD: kurakani
-      POSTGRES_DB: kurakani
+      POSTGRES_USER: optimus
+      POSTGRES_PASSWORD: optimus
+      POSTGRES_DB: optimus
     ports: ["127.0.0.1:5432:5432"]
     volumes: ["db:/var/lib/postgresql/data"]
 volumes:

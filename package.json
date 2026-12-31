@@ -1,5 +1,5 @@
 {
-  "name": "kurakani",
+  "name": "optimus",
   "private": true,
   "type": "module",
   "engines": { "node": ">=22.12" },

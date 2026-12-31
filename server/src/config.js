@@ -7,7 +7,7 @@ if (existsSync(envFile)) process.loadEnvFile(envFile);
 const env = process.env;
 
 export const config = {
-  databaseUrl: env.DATABASE_URL || 'postgres://kurakani:kurakani@localhost:5432/kurakani',
+  databaseUrl: env.DATABASE_URL || 'postgres://optimus:optimus@localhost:5432/optimus',
   appUrl: new URL(env.APP_URL || 'http://localhost:5173').origin,
   port: Number(env.PORT) || 4000,
   trustProxy: Number(env.TRUST_PROXY) || 0,
