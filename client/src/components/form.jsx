@@ -30,6 +30,40 @@ export function Field({ label, error, hint, type = 'text', ...input }) {
   );
 }
 
+function Labelled({ label, error, hint, children }) {
+  const id = useId();
+  const note = error || hint;
+  return (
+    <div>
+      <label htmlFor={id} className="mb-1 block font-medium">{label}</label>
+      {children({ id, 'aria-invalid': error ? true : undefined, 'aria-describedby': note ? `${id}-note` : undefined,
+        className: `w-full rounded-xl border bg-white px-3 placeholder:text-muted/70 ${error ? 'border-danger' : 'border-field'}` })}
+      {note && <p id={`${id}-note`} className={`mt-1 text-sm ${error ? 'text-danger' : 'text-muted'}`}>{note}</p>}
+    </div>
+  );
+}
+
+export function TextArea({ label, error, hint, rows = 3, ...input }) {
+  return (
+    <Labelled label={label} error={error} hint={hint}>
+      {({ className, ...a11y }) => <textarea rows={rows} className={`${className} block py-2`} {...a11y} {...input} />}
+    </Labelled>
+  );
+}
+
+// options: [[value, label], …]
+export function Select({ label, error, hint, options, ...input }) {
+  return (
+    <Labelled label={label} error={error} hint={hint}>
+      {({ className, ...a11y }) => (
+        <select className={`${className} h-11`} {...a11y} {...input}>
+          {options.map(([value, text]) => <option key={value} value={value}>{text}</option>)}
+        </select>
+      )}
+    </Labelled>
+  );
+}
+
 export function SubmitButton({ busy, busyLabel, children }) {
   return (
     <button disabled={busy} className="h-11 w-full rounded-xl bg-brand font-semibold text-white hover:bg-brand-deep disabled:opacity-60">
@@ -72,6 +106,7 @@ export function useSubmit(action) {
     setState({ busy: true, error: '', fields: {} });
     try {
       await action(Object.fromEntries(new FormData(form)));
+      setState({ busy: false, error: '', fields: {} });
     } catch (err) {
       const fields = err.fields ?? {};
       setState({ busy: false, error: Object.keys(fields).length ? '' : err.message, fields });

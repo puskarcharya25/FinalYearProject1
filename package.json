@@ -2,14 +2,24 @@
   "name": "optimus",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22.12" },
-  "workspaces": ["server", "client"],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "workspaces": [
+    "server",
+    "client"
+  ],
   "scripts": {
-    "dev": "concurrently -n api,web -c magenta,yellow \"npm run dev -w server\" \"npm run dev -w client\"",
+    "dev": "concurrently -n api,web,ai -c magenta,yellow,cyan \"npm run dev -w server\" \"npm run dev -w client\" \"node scripts/ai.js\"",
     "db:setup": "npm run db:setup -w server",
     "build": "npm run build -w client",
     "start": "npm run start -w server",
-    "test": "npm test -w server"
+    "test": "npm test -w server",
+    "ai:setup": "node scripts/ai.js setup",
+    "ai": "node scripts/ai.js",
+    "ai:test": "node scripts/ai.js test"
   },
-  "devDependencies": { "concurrently": "^9.2.1" }
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
 }

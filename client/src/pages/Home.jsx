@@ -1,25 +1,30 @@
-import { BookOpen, ChevronRight, MessageCircle, Plug, ShoppingBag, Sparkles } from 'lucide-react';
+import { BookOpen, Check, ChevronRight, MessageCircle, Plug, ShoppingBag, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { LoadState } from '../components/ui.jsx';
 import { useAuth } from '../lib/auth.jsx';
+import { useResource } from '../lib/useResource.js';
 
-// Set "done" from real data once each step is built.
+// "id" matches the finished steps that the API reports.
 const STEPS = [
-  { icon: Plug, title: 'Connect a channel', text: 'Bring in messages from WhatsApp, Instagram or Messenger. One is enough to start.', action: 'Connect', to: '/channels' },
-  { icon: BookOpen, title: 'Tell Optimus about your business', text: 'Add your opening hours, delivery areas and common questions.', action: 'Add details', to: '/knowledge' },
-  { icon: Sparkles, title: 'Turn on automatic replies', text: 'Optimus answers the easy questions and passes the rest to you.', action: 'Turn on', to: '/assistant' },
-  { icon: ShoppingBag, title: 'Link your online shop', text: 'Check stock and orders without leaving the chat.', action: 'Link shop', to: '/shop', optional: true },
+  { id: 'channels', icon: Plug, title: 'Connect a channel', text: 'Bring in messages from WhatsApp, Instagram or Messenger. One is enough to start.', action: 'Connect', to: '/channels' },
+  { id: 'knowledge', icon: BookOpen, title: 'Tell Optimus about your business', text: 'Add your opening hours, delivery areas and common questions.', action: 'Add details', to: '/knowledge' },
+  { id: 'assistant', icon: Sparkles, title: 'Turn on automatic replies', text: 'Optimus answers the easy questions and passes the rest to you.', action: 'Turn on', to: '/assistant' },
+  { id: 'shop', icon: ShoppingBag, title: 'Add your products', text: 'Optimus can then answer questions about price and stock.', action: 'Add products', to: '/shop', optional: true },
 ];
 
 export default function Home() {
   const { user, workspace } = useAuth();
+  const { data: finished, error, reload } = useResource('/setup');
   const required = STEPS.filter((s) => !s.optional);
-  const done = required.filter((s) => s.done).length;
+  const done = required.filter((s) => finished?.[s.id]).length;
+  const allDone = done === required.length;
 
   return (
     <div className="mx-auto max-w-3xl">
       <p className="text-sm font-semibold text-muted">{workspace.name}</p>
-      <h1 className="text-2xl font-extrabold tracking-tight">Namaste {user.name.split(' ')[0]}, let’s get you set up</h1>
-      <p className="mt-0.5 mb-6 text-muted">Three small steps, then your customers are all in one place.</p>
+      <h1 className="text-2xl font-extrabold tracking-tight">Namaste {user.name.split(' ')[0]}, {allDone ? 'you’re all set' : 'let’s get you set up'}</h1>
+      <p className="mt-0.5 mb-6 text-muted">{allDone ? 'Optimus is ready for your customers.' : 'Three small steps, then your customers are all in one place.'}</p>
+      <LoadState error={error} onRetry={reload} />
 
       <section aria-labelledby="setup-title" className="overflow-hidden rounded-2xl border border-line bg-white">
         <div className="px-5 pt-5 pb-4 sm:px-6">
@@ -32,16 +37,16 @@ export default function Home() {
           </div>
         </div>
         <ul>
-          {STEPS.map(({ icon: Icon, title, text, action, to, optional }) => (
+          {STEPS.map(({ id, icon: Icon, title, text, action, to, optional }) => (
             <li key={to} className="flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-line px-5 py-4 sm:flex-nowrap sm:px-6">
               <span className={`grid size-10 shrink-0 place-items-center rounded-full ${optional ? 'bg-rose-soft' : 'bg-brand-soft text-brand-deep'}`}>
-                <Icon size={18} aria-hidden="true" />
+                {finished?.[id] ? <Check size={18} aria-hidden="true" /> : <Icon size={18} aria-hidden="true" />}
               </span>
               <div className="min-w-0 flex-1 basis-52">
-                <h3 className="font-bold">{title}{optional && <span className="ml-2 text-sm font-normal text-muted">Optional</span>}</h3>
+                <h3 className="font-bold">{title}{finished?.[id] ? <span className="ml-2 text-sm font-normal text-muted">Done</span> : optional && <span className="ml-2 text-sm font-normal text-muted">Optional</span>}</h3>
                 <p className="leading-snug text-muted">{text}</p>
               </div>
-              <Link to={to} className="ml-14 shrink-0 rounded-full border border-brand px-4 py-1.5 font-bold text-brand-deep hover:bg-brand-soft sm:ml-0">{action}</Link>
+              <Link to={to} className="ml-14 shrink-0 rounded-full border border-brand px-4 py-1.5 font-bold text-brand-deep hover:bg-brand-soft sm:ml-0">{finished?.[id] ? 'Change' : action}</Link>
             </li>
           ))}
         </ul>

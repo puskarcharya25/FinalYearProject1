@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { transaction } from '../db.js';
 import { HttpError } from '../errors.js';
 import { addSampleData } from '../sample-data.js';
-import { requireSession } from '../sessions.js';
+import { ownerOnly } from '../validate.js';
 
 const CHANNELS = ['whatsapp', 'instagram', 'messenger'];
 
@@ -51,8 +51,7 @@ async function loadDashboard(pool, { id, timezone }) {
       `SELECT t.id, t.title, t.priority, t.created_at AS "createdAt", ct.name AS contact,
               count(*) OVER ()::int AS total
          FROM tickets t
-         LEFT JOIN conversations c ON c.id = t.conversation_id
-         LEFT JOIN contacts ct ON ct.id = c.contact_id
+         LEFT JOIN contacts ct ON ct.id = t.contact_id
         WHERE t.workspace_id = $1 AND t.status = 'open'
         ORDER BY array_position(ARRAY['high', 'normal', 'low'], t.priority), t.created_at
         LIMIT 5`, [id]),
@@ -73,15 +72,6 @@ async function loadDashboard(pool, { id, timezone }) {
 
 export function dashboardRoutes({ pool, onChange }) {
   const router = Router();
-  router.use(requireSession(pool));
-
-  const ownerOnly = (req, res, next) => {
-    if (req.session.workspace.role !== 'owner') {
-      throw new HttpError(403, 'Only the workspace owner can do this.');
-    }
-    next();
-  };
-
   router.get('/', async (req, res) => {
     res.json(await loadDashboard(pool, req.session.workspace));
   });

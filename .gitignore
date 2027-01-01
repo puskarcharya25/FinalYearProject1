@@ -5,3 +5,6 @@ dist/
 !.env.example
 *.log
 .DS_Store
+.secret-key
+.venv/
+__pycache__/

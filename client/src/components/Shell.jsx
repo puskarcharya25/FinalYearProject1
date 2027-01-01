@@ -17,7 +17,7 @@ export function Avatar({ name, url }) {
 function NavItem({ section }) {
   const { path, label, icon: Icon } = section;
   return (
-    <NavLink to={path} end className={({ isActive }) =>
+    <NavLink to={path} end={path === '/'} className={({ isActive }) =>
       `flex flex-col items-center gap-0.5 rounded-xl px-1 py-2 text-[11px] font-semibold ${isActive ? 'bg-brand-soft text-brand-deep' : 'text-muted hover:bg-mist hover:text-ink'}`}>
       <Icon size={19} strokeWidth={1.9} aria-hidden="true" />{label}
     </NavLink>

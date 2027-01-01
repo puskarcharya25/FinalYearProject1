@@ -1,9 +1,13 @@
 import { createServer } from 'node:http';
 import { createApp } from './app.js';
+import { createAi } from './assistant.js';
 import { config } from './config.js';
 import { createPool, migrate } from './db.js';
 import { createGoogle } from './google.js';
+import { createMailer } from './mailer.js';
+import { createMeta } from './meta.js';
 import { createRealtime } from './realtime.js';
+import { createVault, loadKey } from './secrets.js';
 
 const pool = createPool(config.databaseUrl);
 try {
@@ -18,6 +22,10 @@ const google = createGoogle(config.google, config.appUrl);
 let realtime;
 const app = createApp({
   pool, google, config,
+  ai: createAi(config.aiUrl),
+  mailer: createMailer(config.mail, config.appUrl),
+  meta: createMeta(config.meta),
+  vault: createVault(loadKey(config.encryptionKey, { isLocal: config.appUrl.startsWith('http:') })),
   onLogout: (sessionId) => realtime.endSession(sessionId),
   onChange: (workspaceId) => realtime.dashboardChanged(workspaceId),
 });

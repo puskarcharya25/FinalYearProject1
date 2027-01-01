@@ -5,6 +5,7 @@ import { rateLimit } from 'express-rate-limit';
 import { z } from 'zod';
 import { transaction } from '../db.js';
 import { HttpError } from '../errors.js';
+import { parse } from '../validate.js';
 import {
   SESSION_COOKIE, findSession, hashToken, newToken, requireSession, startSession,
 } from '../sessions.js';
@@ -18,27 +19,21 @@ const DUMMY_HASH = bcrypt.hashSync('no such account', BCRYPT_ROUNDS);
 
 const email = z.string().trim().toLowerCase().max(254).pipe(z.email('Enter a valid email address.'));
 
+const newPassword = z.string()
+  .min(8, 'Use at least 8 characters.')
+  // bcrypt ignores everything after 72 bytes.
+  .refine((v) => Buffer.byteLength(v) <= 72, 'Use a shorter password (72 characters at most).');
+
 const signupSchema = z.object({
   name: z.string().trim().min(1, 'Enter your name.').max(80, 'Use 80 characters or fewer.'),
   businessName: z.string().trim().min(1, 'Enter your business name.').max(80, 'Use 80 characters or fewer.'),
   email,
-  password: z.string()
-    .min(8, 'Use at least 8 characters.')
-    // bcrypt ignores everything after 72 bytes.
-    .refine((v) => Buffer.byteLength(v) <= 72, 'Use a shorter password (72 characters at most).'),
+  password: newPassword,
 });
 const loginSchema = z.object({
   email,
   password: z.string().min(1, 'Enter your password.').max(500, 'That password is too long.'),
 });
-
-function parse(schema, body) {
-  const result = schema.safeParse(body ?? {});
-  if (result.success) return result.data;
-  const fields = {};
-  for (const issue of result.error.issues) fields[issue.path[0]] ??= issue.message;
-  throw new HttpError(400, 'Check the highlighted fields.', fields);
-}
 
 const sameText = (a, b) => {
   const [x, y] = [Buffer.from(String(a)), Buffer.from(String(b))];
@@ -64,7 +59,7 @@ async function createAccount(pool, { name, businessName, email, passwordHash, go
   });
 }
 
-export function authRoutes({ pool, google, config, onLogout, rateLimits = true }) {
+export function authRoutes({ pool, google, config, mailer, onLogout, rateLimits = true }) {
   const router = Router();
   const cookieOptions = {
     httpOnly: true, sameSite: 'lax', secure: config.appUrl.startsWith('https:'),
@@ -125,6 +120,48 @@ export function authRoutes({ pool, google, config, onLogout, rateLimits = true }
     }
 
     await startSession(pool, res, user.id, cookieOptions);
+    res.json({ ok: true });
+  });
+
+  router.post('/forgot', limit(10), async (req, res) => {
+    const { email: address } = parse(z.object({ email }), req.body);
+    if (!mailer) throw new HttpError(503, 'Password reset isn’t set up on this server yet.');
+    const { rows: [user] } = await pool.query('SELECT id, name, email FROM users WHERE lower(email) = $1', [address]);
+    // The answer is the same either way, so it does not reveal who has an account.
+    res.json({ inTerminal: Boolean(mailer.printsToTerminal) });
+    if (!user) return;
+    try {
+      const token = newToken();
+      await pool.query('DELETE FROM password_resets WHERE user_id = $1 OR expires_at < now()', [user.id]);
+      await pool.query(
+        `INSERT INTO password_resets (token_hash, user_id, expires_at) VALUES ($1, $2, now() + interval '1 hour')`,
+        [hashToken(token), user.id]);
+      await mailer.send({
+        to: user.email,
+        subject: 'Reset your Optimus password',
+        // After the # the token is never sent to a server or saved in its logs.
+        text: `Namaste ${user.name},\n\nOpen this link to choose a new password. It works once, for one hour.\n\n`
+          + `${config.appUrl}/reset-password#${token}\n\nIf you didn’t ask for this, you can ignore this email.`,
+      });
+    } catch (err) {
+      console.error('Password reset email failed:', err.message);
+    }
+  });
+
+  router.post('/reset', limit(20), async (req, res) => {
+    const { token, password } = parse(z.object({ token: z.string().max(200), password: newPassword }), req.body);
+    const passwordHash = await bcrypt.hash(password, BCRYPT_ROUNDS);
+    const result = await transaction(pool, async (db) => {
+      const { rows: [reset] } = await db.query(
+        'DELETE FROM password_resets WHERE token_hash = $1 AND expires_at > now() RETURNING user_id', [hashToken(token)]);
+      if (!reset) throw new HttpError(400, 'This link has expired or was already used. Ask for a new one.');
+      await db.query('UPDATE users SET password_hash = $2 WHERE id = $1', [reset.user_id, passwordHash]);
+      // Log out everywhere, in case someone else knew the old password.
+      const { rows } = await db.query('DELETE FROM sessions WHERE user_id = $1 RETURNING token_hash', [reset.user_id]);
+      return { userId: reset.user_id, ended: rows };
+    });
+    for (const { token_hash: id } of result.ended) onLogout?.(id);
+    await startSession(pool, res, result.userId, cookieOptions);
     res.json({ ok: true });
   });
 

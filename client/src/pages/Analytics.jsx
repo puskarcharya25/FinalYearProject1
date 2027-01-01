@@ -2,24 +2,10 @@ import { useCallback, useEffect, useState } from 'react';
 import { io } from 'socket.io-client';
 import MessagesChart from '../components/MessagesChart.jsx';
 import { Avatar } from '../components/Shell.jsx';
+import { Priority } from '../components/ui.jsx';
 import { api } from '../lib/api.js';
 import { useAuth } from '../lib/auth.jsx';
-
-const CHANNEL_NAMES = { whatsapp: 'WhatsApp', instagram: 'Instagram', messenger: 'Messenger' };
-const PRIORITY = {
-  high: ['High', 'bg-danger-soft text-danger'],
-  normal: ['Normal', 'bg-brand-soft text-brand-deep'],
-  low: ['Low', 'bg-mist text-muted'],
-};
-
-function timeAgo(iso) {
-  const minutes = Math.max(0, Math.floor((Date.now() - new Date(iso)) / 60000));
-  if (minutes < 1) return 'now';
-  if (minutes < 60) return `${minutes} min ago`;
-  if (minutes < 1440) return `${Math.floor(minutes / 60)} hr ago`;
-  const days = Math.floor(minutes / 1440);
-  return days === 1 ? '1 day ago' : `${days} days ago`;
-}
+import { CHANNEL_NAMES, timeAgo } from '../lib/format.js';
 
 function duration(minutes) {
   if (minutes === null) return '–';
@@ -89,18 +75,15 @@ function Tickets({ tickets }) {
       <h2 className="text-lg font-semibold">Open tickets{tickets.total > 0 && ` (${tickets.total})`}</h2>
       {tickets.total === 0 ? <p className="mt-3 text-muted">No open tickets.</p> : (
         <ul className="mt-2 divide-y divide-line">
-          {tickets.items.map((t) => {
-            const [label, look] = PRIORITY[t.priority];
-            return (
+          {tickets.items.map((t) => (
               <li key={t.id} className="flex items-start gap-3 py-3">
                 <div className="min-w-0 flex-1 leading-snug">
                   <p className="font-medium">{t.title}</p>
                   <p className="text-sm text-muted">{t.contact && `${t.contact}, `}{timeAgo(t.createdAt)}</p>
                 </div>
-                <span className={`rounded px-2 text-sm font-medium ${look}`}>{label}</span>
+                <Priority value={t.priority} />
               </li>
-            );
-          })}
+          ))}
         </ul>
       )}
     </section>
@@ -161,7 +144,7 @@ export default function Analytics() {
         <section className="mt-8 max-w-xl rounded-2xl bg-mist px-7 py-7">
           <h2 className="text-lg font-semibold">No conversations yet</h2>
           <p className="mt-1 text-muted">
-            Messages will show up here once a WhatsApp, Instagram or Messenger account is connected. That part is still being built.
+            Messages will show up here once you connect WhatsApp, Instagram or Messenger on the Channels page.
           </p>
           {isOwner && (
             <button onClick={() => changeSample('POST')} disabled={busy} className="mt-5 h-11 rounded-lg bg-brand px-5 font-semibold text-white hover:bg-brand-deep disabled:opacity-60">

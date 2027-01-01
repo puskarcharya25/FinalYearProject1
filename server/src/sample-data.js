@@ -40,9 +40,9 @@ export async function addSampleData(db, workspaceId, userId) {
     }
     if (c.ticket) {
       await db.query(
-        `INSERT INTO tickets (workspace_id, conversation_id, title, priority, status, created_at)
-         VALUES ($1, $2, $3, $4, $5, $6)`,
-        [workspaceId, conversation.id, ...c.ticket, c.done ? 'closed' : 'open', at(5)],
+        `INSERT INTO tickets (workspace_id, conversation_id, contact_id, title, priority, status, created_at)
+         VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+        [workspaceId, conversation.id, contact.id, ...c.ticket, c.done ? 'closed' : 'open', at(5)],
       );
     }
   }

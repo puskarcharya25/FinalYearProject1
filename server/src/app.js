@@ -5,11 +5,23 @@ import express from 'express';
 import helmet from 'helmet';
 import { HttpError } from './errors.js';
 import { authRoutes } from './routes/auth.js';
+import { createMessageHandler } from './messages.js';
+import { assistantRoutes } from './routes/assistant.js';
+import { channelRoutes } from './routes/channels.js';
+import { contactRoutes } from './routes/contacts.js';
 import { dashboardRoutes } from './routes/dashboard.js';
+import { knowledgeRoutes } from './routes/knowledge.js';
+import { productRoutes } from './routes/products.js';
+import { setupRoutes } from './routes/setup.js';
+import { ticketRoutes } from './routes/tickets.js';
+import { webhookRoutes } from './routes/webhooks.js';
+import { requireSession } from './sessions.js';
 
 const clientDist = fileURLToPath(new URL('../../client/dist', import.meta.url));
 
-export function createApp({ pool, google, config, onLogout, onChange, rateLimits }) {
+export function createApp(services) {
+  const { pool, config } = services;
+  const messages = createMessageHandler(services);
   const app = express();
   app.set('trust proxy', config.trustProxy);
   app.use(helmet({
@@ -32,6 +44,7 @@ export function createApp({ pool, google, config, onLogout, onChange, rateLimits
   });
 
   app.use('/api', (req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
+  app.use('/api/webhooks', webhookRoutes({ ...services, messages }));
   app.use(express.json({ limit: '50kb' }));
   app.use(cookieParser());
 
@@ -39,8 +52,18 @@ export function createApp({ pool, google, config, onLogout, onChange, rateLimits
     await pool.query('SELECT 1');
     res.json({ ok: true });
   });
-  app.use('/api/auth', authRoutes({ pool, google, config, onLogout, rateLimits }));
-  app.use('/api/dashboard', dashboardRoutes({ pool, onChange }));
+  app.use('/api/auth', authRoutes(services));
+
+  // Everything below needs a login. Each query is limited to the person's own workspace.
+  const signedIn = requireSession(pool);
+  app.use('/api/dashboard', signedIn, dashboardRoutes(services));
+  app.use('/api/setup', signedIn, setupRoutes(services));
+  app.use('/api/contacts', signedIn, contactRoutes(services));
+  app.use('/api/tickets', signedIn, ticketRoutes(services));
+  app.use('/api/knowledge', signedIn, knowledgeRoutes(services));
+  app.use('/api/products', signedIn, productRoutes(services));
+  app.use('/api/channels', signedIn, channelRoutes(services));
+  app.use('/api/assistant', signedIn, assistantRoutes(services));
   app.use('/api', () => { throw new HttpError(404, 'Not found.'); });
 
   // In production the API also serves the built website.

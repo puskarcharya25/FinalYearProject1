@@ -32,6 +32,7 @@ export default function Login() {
       <form onSubmit={onSubmit} className="space-y-4" noValidate>
         <Field label="Email" name="email" type="email" autoComplete="email" placeholder="you@business.com" error={fields.email} />
         <Field label="Password" name="password" type="password" autoComplete="current-password" error={fields.password} />
+        <p className="text-right text-sm"><Link to="/forgot-password" className="font-semibold text-brand-deep underline-offset-4 hover:underline">Forgot password?</Link></p>
         <SubmitButton busy={busy} busyLabel="Logging in…">{connecting ? 'Log in and connect Google' : 'Log in'}</SubmitButton>
       </form>
       <p className="mt-6 text-muted">

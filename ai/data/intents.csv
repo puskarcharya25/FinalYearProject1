@@ -1,0 +1,211 @@
+text,intent
+hi,greeting
+hello,greeting
+namaste,greeting
+hey there,greeting
+good morning,greeting
+namaste dai,greeting
+hello didi,greeting
+hi is anyone there,greeting
+good evening,greeting
+namaskar,greeting
+hello sir,greeting
+hey,greeting
+k cha,greeting
+नमस्ते,greeting
+hi optimus,greeting
+thank you,thanks
+thanks a lot,thanks
+dhanyabad,thanks
+ok thanks,thanks
+thank you so much,thanks
+great thanks,thanks
+perfect thank you,thanks
+ok got it,thanks
+dherai dhanyabad,thanks
+thanks for the help,thanks
+received it thanks,thanks
+ok bye,thanks
+धन्यवाद,thanks
+hunchha thank you,thanks
+cool thanks,thanks
+how much is this,price
+what is the price of this bag,price
+price please,price
+kati ho,price
+yo kurta ko kati parcha,price
+how much does it cost,price
+price of the blue shawl,price
+cost of shoes,price
+esko price kati ho,price
+can you tell me the rate,price
+any discount on this,price
+kati rupaiya,price
+मूल्य कति हो,price
+is there a discount for bulk orders,price
+pp please,price
+yo kati ho,price
+price kati,price
+how much for two,price
+what does the large one cost,price
+kati paisa ho,price
+rate kati ho,price
+price of this shirt,price
+is this available,stock
+do you have size M,stock
+is the green kurta in stock,stock
+available cha,stock
+yo size ma cha,stock
+do you have this in black,stock
+when will it be back in stock,stock
+xl size cha,stock
+is it still available,stock
+stock ma cha ki chaina,stock
+which colours do you have,stock
+do you have this in large,stock
+paincha yo,stock
+is the red one sold out,stock
+does it come in other colours,stock
+do you sell shoes,stock
+yo available cha,stock
+do you have red shoes,stock
+naya stock kahile aaucha,stock
+do you deliver to pokhara,delivery
+delivery charge kati ho,delivery
+how long does delivery take,delivery
+can you ship to chitwan,delivery
+delivery huncha bahira,delivery
+do you deliver outside the valley,delivery
+is delivery free,delivery
+when can you deliver,delivery
+delivery kati din lagcha,delivery
+can i get it today,delivery
+shipping cost to butwal,delivery
+home delivery cha,delivery
+do you ship abroad,delivery
+डेलिभरी कति दिनमा हुन्छ,delivery
+same day delivery available,delivery
+delivery kati paisa,delivery
+delivery time,delivery
+how many days for delivery,delivery
+pokhara ma delivery huncha,delivery
+shipping kati din,delivery
+where is my order,order_status
+my parcel has not arrived yet when will it come,order_status
+order kaha pugyo,order_status
+track my order,order_status
+has my order been shipped,order_status
+what is the status of order 1187,order_status
+mero order kahile aaucha,order_status
+when will my parcel arrive,order_status
+any update on my order,order_status
+i ordered last week where is it,order_status
+mero saman kaha pugyo,order_status
+is my order on the way,order_status
+please check my order status,order_status
+order number 1160 status,order_status
+did you send my parcel,order_status
+can i pay cash on delivery,payment
+do you accept esewa,payment
+khalti bata tirna milcha,payment
+how can i pay,payment
+cod available,payment
+can i pay by card,payment
+payment kasari garne,payment
+do you take fonepay,payment
+send me the qr code,payment
+bank transfer huncha,payment
+i have paid please check,payment
+do you accept visa,payment
+esewa number please,payment
+is advance payment required,payment
+can i pay half now,payment
+esewa huncha,payment
+khalti cha,payment
+cash on delivery huncha,payment
+payment method,payment
+do you accept online payment,payment
+can i pay through mobile banking,payment
+paisa kasari pathaune,payment
+what time do you close today,hours
+are you open on saturday,hours
+opening hours,hours
+kati baje samma khulcha,hours
+when do you open,hours
+aaja pasal khulla cha,hours
+are you open now,hours
+what are your business hours,hours
+shop kati baje banda huncha,hours
+open on holidays,hours
+sanibar khulcha,hours
+how late are you open,hours
+what days are you open,hours
+kati baje khulcha pasal,hours
+opening time,hours
+where is your shop,location
+pasal kaha cha,location
+what is your address,location
+shop location please,location
+where are you located,location
+location kaha ho,location
+send me your address,location
+can i visit your store,location
+tapaiko pasal kun thau ma cha,location
+google map link please,location
+do you have a branch in lalitpur,location
+thegana pathaunus,location
+is your shop in kathmandu,location
+how do i get to your store,location
+i received the wrong size,complaint
+the item is broken,complaint
+this is damaged i want a refund,complaint
+my refund has not arrived,complaint
+bad quality i am not happy,complaint
+you sent the wrong product,complaint
+i want to return this,complaint
+galat saman aayo,complaint
+saman bigreko cha,complaint
+paisa firta chahiyo,complaint
+very poor service,complaint
+the zip is broken after one day,complaint
+refund my money,complaint
+this is fake,complaint
+i am very disappointed with my order,complaint
+the colour is different from the photo i want to exchange it,complaint
+फाटेको सामान आयो,complaint
+i want to cancel and get my money back,complaint
+i want to talk to a person,human
+can i speak to someone,human
+connect me to an agent,human
+please call me,human
+manche sanga kura garna paum,human
+is this a bot,human
+i need to talk to the owner,human
+give me your phone number,human
+can someone from your team help,human
+talk to a human,human
+customer service please,human
+malai call garnus,human
+let me speak to the manager,human
+not a bot real person please,human
+can you call me back,human
+are you hiring,other
+can i get a job,other
+what is the weather today,other
+who is the prime minister,other
+do you have parking,other
+can we collaborate,other
+i am an influencer looking for a partnership,other
+tell me a joke,other
+what is your instagram,other
+who owns this company,other
+we offer seo services,other
+happy new year,other
+do you teach classes,other
+which fabric is this made of,other
+how do i wash this,other
+is this suitable for children,other
+can you write my homework,other
+i want to become a reseller,other
+what is 2 plus 2,other
+can i use your photos,other
